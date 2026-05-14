@@ -2,93 +2,108 @@ import { motion } from 'framer-motion';
 
 export default function Hero() {
   return (
-    <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
-      {/* Background with parallax effect */}
-      <div className="absolute inset-0 z-0 bg-surface">
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/80 z-10" />
-        <img 
-          src="/images/KWMaviation.jpg" 
-          alt="Sleek White Private Jet Flying" 
-          className="w-full h-full object-cover object-[center_80%] opacity-90 scale-105 saturate-[0.8]"
+    <section className="relative h-screen w-full overflow-hidden flex flex-col">
+      {/* Background */}
+      <div className="absolute inset-0">
+        <img
+          src="/images/KWMaviation.jpg"
+          alt="Private Jet"
+          className="w-full h-full object-cover object-[center_80%] saturate-[0.6] brightness-[0.3]"
         />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-background" />
       </div>
 
       {/* Content */}
-      <div className="container relative z-10 mx-auto px-6 text-center pt-20 -mt-12">
+      <div className="relative z-10 flex flex-col h-full max-w-7xl mx-auto px-6 w-full">
+        {/* Center */}
+        <div className="flex-1 flex flex-col items-center justify-center text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.5 }}
+            className="flex items-center gap-4 mb-8"
+          >
+            <div className="h-[1px] w-10 bg-primary/50" />
+            <span className="text-primary text-[0.65rem] tracking-[0.45em] uppercase font-medium">
+              Private Aviation
+            </span>
+            <div className="h-[1px] w-10 bg-primary/50" />
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="font-serif text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-text-main leading-[1.05] tracking-tight max-w-4xl"
+          >
+            Time is the only<br />
+            <em className="text-primary not-italic">currency</em> that<br />
+            cannot be printed.
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 1.1 }}
+            className="mt-7 text-text-muted text-sm md:text-base font-light tracking-wide"
+          >
+            We exist to protect yours.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 1.4 }}
+            className="mt-12 flex items-center gap-8"
+          >
+            <a
+              href="#fleet"
+              className="bg-primary text-background text-[0.7rem] tracking-[0.25em] uppercase font-medium px-8 py-3.5 hover:bg-primary/90 transition-colors"
+            >
+              Explore Fleet
+            </a>
+            <a
+              href="#contact"
+              className="text-[0.7rem] tracking-[0.25em] uppercase font-medium text-text-muted hover:text-text-main transition-colors border-b border-text-muted/30 pb-0.5"
+            >
+              Request Charter
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Bottom */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <h2 className="text-primary tracking-[0.3em] text-sm md:text-base uppercase mb-6 font-medium">
-            The Art of the Arrival
-          </h2>
-        </motion.div>
-
-        <motion.h1 
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-8 tracking-tight leading-tight"
-        >
-          Time is the only currency <br /> that cannot be printed.
-        </motion.h1>
-
-        <motion.p 
-          className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto mb-32 font-light tracking-wide"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.8 }}
+          transition={{ duration: 1, delay: 1.8 }}
+          className="pb-12 flex justify-between items-end w-full"
         >
-          We exist to protect yours.
-        </motion.p>
+          <div className="hidden md:flex gap-16">
+            {[
+              { value: '500+', label: 'Routes Flown' },
+              { value: '12+', label: 'Years Experience' },
+              { value: '100%', label: 'Safety Record' },
+            ].map((stat) => (
+              <div key={stat.label}>
+                <div className="font-serif text-2xl text-text-main">{stat.value}</div>
+                <div className="text-[0.6rem] tracking-[0.25em] uppercase text-text-muted mt-1">{stat.label}</div>
+              </div>
+            ))}
+          </div>
 
-        {/* The Search (Minimalist) */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1 }}
-          className="max-w-3xl mx-auto bg-black/30 backdrop-blur-md border border-white/10 p-2 flex flex-col md:flex-row items-center gap-2"
-        >
-          <div className="flex-1 w-full bg-black/50 border border-white/5 py-3 px-6 text-left">
-            <span className="text-[10px] text-white/40 uppercase tracking-[0.2em] block mb-1">Origin</span>
-            <input type="text" placeholder="London (FAB)" className="bg-transparent text-white focus:outline-none w-full text-sm" />
+          <div className="flex flex-col items-center gap-2 mx-auto md:mx-0">
+            <span className="text-[0.6rem] uppercase tracking-[0.3em] text-text-muted">Scroll</span>
+            <div className="w-[1px] h-10 bg-white/10 overflow-hidden relative">
+              <motion.div
+                className="absolute top-0 left-0 w-full bg-primary"
+                animate={{ y: ['-100%', '100%'] }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
+                style={{ height: '100%' }}
+              />
+            </div>
           </div>
-          <div className="flex-1 w-full bg-black/50 border border-white/5 py-3 px-6 text-left">
-            <span className="text-[10px] text-white/40 uppercase tracking-[0.2em] block mb-1">Destination</span>
-            <input type="text" placeholder="St. Moritz (SMV)" className="bg-transparent text-white focus:outline-none w-full text-sm" />
-          </div>
-          <div className="flex-1 w-full bg-black/50 border border-white/5 py-3 px-6 text-left">
-            <span className="text-[10px] text-white/40 uppercase tracking-[0.2em] block mb-1">Passengers</span>
-            <select className="bg-transparent text-white focus:outline-none w-full text-sm appearance-none cursor-pointer">
-              <option value="1">1 Passenger</option>
-              <option value="2">2 Passengers</option>
-              <option value="4">4 Passengers</option>
-              <option value="6+">6+ Passengers</option>
-            </select>
-          </div>
-          <button className="bg-primary hover:bg-white text-background h-full px-8 py-4 md:py-0 text-xs font-medium tracking-[0.2em] transition-all duration-500 uppercase w-full md:w-auto mt-2 md:mt-0">
-            Search
-          </button>
         </motion.div>
       </div>
-
-      {/* Scroll Indicator */}
-      <motion.div 
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 hidden md:flex"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.5 }}
-      >
-        <span className="text-[10px] uppercase tracking-[0.3em] text-white/50">Scroll</span>
-        <div className="w-[1px] h-12 bg-white/20 relative overflow-hidden flex justify-center">
-          <motion.div 
-            className="w-full h-full bg-primary absolute top-0"
-            animate={{ y: ['-100%', '100%'] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
-          />
-        </div>
-      </motion.div>
     </section>
   );
 }

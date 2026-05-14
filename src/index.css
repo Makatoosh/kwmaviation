@@ -4,11 +4,11 @@
   --font-sans: "Inter", system-ui, sans-serif;
   --font-serif: "Playfair Display", serif;
 
-  --color-primary: #A48325; /* A slightly darker gold for better contrast on white */
-  --color-background: #FFFFFF;
-  --color-surface: #F9FAFB;
-  --color-text-main: #111111;
-  --color-text-muted: #6B7280;
+  --color-primary: #C9A84C;
+  --color-background: #0C0C0C;
+  --color-surface: #131313;
+  --color-text-main: #F0EBE0;
+  --color-text-muted: #686868;
 }
 
 @layer base {
@@ -26,7 +26,7 @@
   * {
     cursor: none !important;
   }
-  
+
   ::selection {
     @apply bg-primary text-background;
   }

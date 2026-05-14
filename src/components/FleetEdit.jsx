@@ -1,106 +1,133 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 
 const fleetItems = [
   {
+    number: '01',
     category: 'The Urbanist',
     name: 'Light Jets',
-    description: 'Agility and short-runway access (e.g., London City, St. Moritz).',
-    image: '/images/lightplane.jpg',
+    description: 'Agility and short-runway access. Perfect for London City, St. Moritz, and destinations that larger aircraft cannot reach.',
+    image: '/images/Lightplane.jpg',
     imagePosition: 'object-[center_80%]',
-    number: '01'
+    range: 'Up to 2,000 nm',
+    passengers: '4–8 seats',
   },
   {
+    number: '02',
     category: 'The Continental',
     name: 'Mid-Size',
-    description: 'The "flying office" prioritizing productivity and seamless connectivity.',
+    description: 'The flying office — balancing range with a cabin configured for productivity, seamless connectivity, and executive comfort.',
     image: '/images/niklas-jonasson-vr7QkWk6bzM-unsplash.jpg',
-    number: '02'
+    range: 'Up to 3,500 nm',
+    passengers: '6–9 seats',
   },
   {
+    number: '03',
     category: 'The Globalist',
     name: 'Ultra-Long Range',
-    description: 'Sleep quality, circadian lighting, and true non-stop continental reach.',
+    description: 'Sleep quality, circadian lighting, and true non-stop intercontinental reach. Wake up refreshed in any city on earth.',
     image: '/images/niklas-jonasson-OjxpywWo9HI-unsplash.jpg',
-    number: '03'
+    range: 'Up to 7,500 nm',
+    passengers: '8–14 seats',
   },
   {
+    number: '04',
     category: 'The Executive',
     name: 'VIP Airliners',
-    description: 'Palatial headroom, boardroom configurations, and ultimate legacy luxury.',
+    description: 'Palatial headroom, boardroom configurations, and ultimate legacy luxury for heads of state and the most discerning travellers.',
     image: '/images/forsaken-films-72RuhQunZEk-unsplash.jpg',
-    number: '04'
-  }
+    range: 'Global',
+    passengers: '14–50 seats',
+  },
 ];
 
 export default function FleetEdit() {
-  const [hoveredIndex, setHoveredIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section id="the-collection" className="bg-background relative overflow-hidden z-20 py-20 pb-32">
-      <div className="container mx-auto px-6 mb-12 text-center">
-        <h2 className="text-primary tracking-[0.3em] text-xs font-medium uppercase mb-4">The Collection</h2>
-        <h3 className="font-serif text-4xl md:text-5xl leading-tight max-w-2xl mx-auto">Masterpieces of Engineering, Tailored to Your Mission.</h3>
+    <section id="fleet" className="bg-background py-32">
+      <div className="max-w-7xl mx-auto px-6 mb-16">
+        <div className="flex items-center gap-4 mb-5">
+          <div className="h-[1px] w-8 bg-primary/50" />
+          <span className="text-primary text-[0.65rem] tracking-[0.4em] uppercase">The Collection</span>
+        </div>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <h2 className="font-serif text-4xl md:text-5xl text-text-main leading-tight">
+            Masterpieces of Engineering,<br />Tailored to Your Mission.
+          </h2>
+          <p className="text-text-muted text-sm max-w-xs font-light leading-relaxed">
+            Each aircraft is selected for performance, comfort, and the capability to deliver an uncompromising experience.
+          </p>
+        </div>
       </div>
 
-      <div className="w-full h-[80vh] flex px-2 md:px-6 gap-2">
+      <div className="flex h-[75vh] px-6 gap-2 max-w-7xl mx-auto">
         {fleetItems.map((jet, index) => {
-          const isActive = hoveredIndex === index;
-          
+          const isActive = activeIndex === index;
           return (
             <div
-              key={jet.category}
-              className="relative rounded-sm overflow-hidden cursor-none"
+              key={jet.number}
+              className="relative overflow-hidden cursor-none"
               style={{
-                flex: isActive ? 4 : 1,
-                transition: 'flex 0.8s cubic-bezier(0.16, 1, 0.3, 1)'
+                flex: isActive ? 5 : 1,
+                transition: 'flex 0.9s cubic-bezier(0.16, 1, 0.3, 1)',
               }}
-              onMouseEnter={() => setHoveredIndex(index)}
-              onClick={() => setHoveredIndex(index)}
+              onMouseEnter={() => setActiveIndex(index)}
+              onClick={() => setActiveIndex(index)}
             >
-              {/* Background Image */}
-              <div 
-                className="absolute inset-0 z-0 h-full w-full bg-black/50"
-                style={{
-                  transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)'
-                }}
-              >
-                <img 
-                  src={jet.image} 
-                  alt={jet.name} 
-                  className={`w-full h-full object-cover ${jet.imagePosition || 'object-center'} transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isActive ? 'grayscale-0 brightness-[0.8] scale-100' : 'grayscale brightness-50 scale-110'}`}
-                />
-              </div>
+              <img
+                src={jet.image}
+                alt={jet.name}
+                className={`absolute inset-0 w-full h-full object-cover ${jet.imagePosition || 'object-center'} transition-all duration-1000 ${
+                  isActive
+                    ? 'scale-100 saturate-[0.85] brightness-[0.45]'
+                    : 'scale-110 grayscale brightness-[0.2]'
+                }`}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/10 to-transparent" />
 
-              {/* Dark Gradient Overlay for text readability */}
-              <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/40 to-transparent z-10 pointer-events-none" />
-
-              {/* Collapsed State Content (Shows when flex is near 1, usually always in DOM but hidden via flex widths, though we can conditionally render it to be safe) */}
-              <div 
-                className={`absolute inset-0 z-20 flex flex-col items-center justify-end pb-8 transition-opacity duration-300 ${isActive ? 'opacity-0 delay-0' : 'opacity-100 delay-300'}`}
-                style={{ pointerEvents: isActive ? 'none' : 'auto' }}
+              {/* Collapsed state */}
+              <div
+                className={`absolute inset-0 z-10 flex flex-col items-center justify-between py-8 transition-opacity duration-300 ${
+                  isActive ? 'opacity-0' : 'opacity-100'
+                }`}
               >
-                <span className="text-primary text-sm tracking-widest uppercase mb-auto mt-8 font-medium">{jet.number}</span>
-                <span className="text-white/80 uppercase tracking-[0.3em] text-xs font-medium -rotate-90 origin-bottom mb-24 whitespace-nowrap">
+                <span className="text-primary text-xs tracking-[0.3em] font-medium">{jet.number}</span>
+                <span className="text-white/40 text-[0.6rem] tracking-[0.3em] uppercase -rotate-90 whitespace-nowrap">
                   {jet.category}
                 </span>
+                <div className="w-[1px] h-5 bg-primary/20" />
               </div>
 
-              {/* Expanded State Content */}
-              <div 
-                className={`absolute inset-0 z-30 flex flex-col justify-end p-8 md:p-12 transition-all duration-700 delay-100 ${isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-                style={{ pointerEvents: isActive ? 'auto' : 'none' }}
+              {/* Expanded state */}
+              <div
+                className={`absolute bottom-0 left-0 right-0 z-10 p-8 md:p-10 transition-all duration-500 ${
+                  isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6 pointer-events-none'
+                }`}
               >
-                <span className="text-primary text-xs md:text-sm tracking-[0.2em] uppercase mb-3 block opacity-90">{jet.number} // {jet.category}</span>
-                <h4 className="font-serif text-3xl md:text-5xl text-white mb-4 whitespace-nowrap">{jet.name}</h4>
-                <p className="text-white/70 text-sm md:text-base max-w-md font-light leading-relaxed mb-8 line-clamp-2 md:line-clamp-none">
+                <span className="text-primary text-[0.6rem] tracking-[0.3em] uppercase mb-3 block">
+                  {jet.number} — {jet.category}
+                </span>
+                <h3 className="font-serif text-3xl md:text-4xl lg:text-5xl text-white mb-4">{jet.name}</h3>
+                <p className="text-white/50 text-sm font-light leading-relaxed max-w-sm mb-7">
                   {jet.description}
                 </p>
-                <div>
-                  <button className="bg-transparent border border-primary/50 text-white hover:bg-primary hover:text-black px-6 py-3 text-[10px] md:text-xs font-medium tracking-[0.2em] uppercase transition-colors duration-300">
-                    Explore Class
-                  </button>
+                <div className="flex items-center gap-8 mb-8">
+                  <div>
+                    <div className="text-[0.55rem] tracking-[0.25em] uppercase text-white/30 mb-1">Range</div>
+                    <div className="text-white/70 text-sm">{jet.range}</div>
+                  </div>
+                  <div className="w-[1px] h-7 bg-white/10" />
+                  <div>
+                    <div className="text-[0.55rem] tracking-[0.25em] uppercase text-white/30 mb-1">Capacity</div>
+                    <div className="text-white/70 text-sm">{jet.passengers}</div>
+                  </div>
                 </div>
+                <button className="flex items-center gap-3 text-primary text-[0.65rem] tracking-[0.2em] uppercase font-medium border border-primary/30 px-5 py-2.5 hover:bg-primary hover:text-background transition-all duration-300 group/btn">
+                  Explore Class
+                  <ArrowRight size={13} className="group-hover/btn:translate-x-1 transition-transform" />
+                </button>
               </div>
             </div>
           );

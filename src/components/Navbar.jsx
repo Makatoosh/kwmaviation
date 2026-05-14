@@ -7,9 +7,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 60);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -17,77 +15,77 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 w-full z-50 transition-colors duration-500 ${
-          isScrolled ? 'bg-background/90 backdrop-blur-lg border-b border-black/5 py-4' : 'bg-transparent py-6'
+        initial={{ y: -100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
+          isScrolled
+            ? 'bg-background/95 backdrop-blur-xl border-b border-white/[0.06] py-4'
+            : 'bg-transparent py-7'
         }`}
       >
-        <div className="container mx-auto px-6 h-full flex items-center justify-between">
-          <div className="relative inline-flex flex-col items-center">
-            <span className="font-serif text-2xl md:text-3xl tracking-widest text-primary uppercase">
+        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+          <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex flex-col">
+            <span className="font-serif text-xl md:text-2xl tracking-[0.25em] text-primary uppercase leading-none">
               KWM Aviation
             </span>
-            <div className="flex items-center w-full justify-center gap-2 mt-2 mb-1">
-              <div className="h-[1px] w-8 md:w-12 bg-primary/60"></div>
-              <div className="w-1.5 h-1.5 rotate-45 border border-primary/60"></div>
-              <div className="h-[1px] w-8 md:w-12 bg-primary/60"></div>
-            </div>
-            <span className="text-[0.7rem] md:text-xs tracking-[0.25em] text-text-muted font-medium uppercase mt-1">
-              Luxury Aviation Services
+            <span className="text-[0.6rem] tracking-[0.3em] text-text-muted uppercase mt-1 font-light">
+              Luxury Charter
             </span>
-          </div>
-          
+          </a>
+
           <nav className="hidden md:flex items-center gap-10">
-            {['Fleet', 'Services', 'Management', 'Contact'].map((item) => (
-              <a 
-                key={item} 
-                href={`#${item.toLowerCase()}`} 
-                className={`text-xs font-medium tracking-[0.15em] hover:text-primary transition-colors uppercase ${isScrolled ? 'text-text-main/80 hover:text-text-main' : 'text-white/80 hover:text-white'}`}
+            {['Fleet', 'Services', 'Destinations', 'Contact'].map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                className="text-[0.7rem] font-medium tracking-[0.2em] uppercase text-text-muted hover:text-text-main transition-colors duration-300"
               >
                 {item}
               </a>
             ))}
-            <button className="bg-primary/10 border border-primary text-primary px-6 py-2 text-xs tracking-[0.15em] uppercase hover:bg-primary hover:text-white transition-all duration-300">
-              Enquire
-            </button>
           </nav>
 
-          <button 
-            className="md:hidden text-primary"
-            onClick={() => setMobileMenuOpen(true)}
+          <a
+            href="#contact"
+            className="hidden md:inline-block text-[0.7rem] tracking-[0.2em] uppercase font-medium border border-primary/50 text-primary px-6 py-2.5 hover:bg-primary hover:text-background transition-all duration-300"
           >
-            <Menu size={28} strokeWidth={1.5} />
+            Enquire
+          </a>
+
+          <button className="md:hidden text-text-main" onClick={() => setMobileMenuOpen(true)}>
+            <Menu size={22} strokeWidth={1.5} />
           </button>
         </div>
       </motion.header>
 
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[60] bg-background/95 backdrop-blur-xl flex flex-col pt-24 px-6"
+            className="fixed inset-0 z-[60] bg-background flex flex-col"
           >
-            <button 
-              className="absolute top-6 right-6 text-primary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <X size={32} strokeWidth={1.5} />
-            </button>
-            <nav className="flex flex-col gap-8 items-center mt-12">
-              {['Fleet', 'Services', 'Management', 'Contact'].map((item) => (
-                <a 
-                  key={item} 
-                  href={`#${item.toLowerCase()}`} 
+            <div className="flex justify-between items-center px-6 py-7">
+              <a href="#" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="font-serif text-xl tracking-[0.25em] text-primary uppercase">KWM Aviation</a>
+              <button onClick={() => setMobileMenuOpen(false)}>
+                <X size={22} strokeWidth={1.5} className="text-text-muted" />
+              </button>
+            </div>
+            <nav className="flex flex-col px-6 mt-16 gap-8">
+              {['Fleet', 'Services', 'Destinations', 'Contact'].map((item, i) => (
+                <motion.a
+                  key={item}
+                  href={`#${item.toLowerCase()}`}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="font-serif text-3xl tracking-widest text-text-main hover:text-primary transition-colors uppercase"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.08 }}
+                  className="font-serif text-4xl text-text-main hover:text-primary transition-colors"
                 >
                   {item}
-                </a>
+                </motion.a>
               ))}
             </nav>
           </motion.div>
