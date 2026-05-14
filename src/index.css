@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+
+  --color-primary: #A48325; /* A slightly darker gold for better contrast on white */
+  --color-background: #FFFFFF;
+  --color-surface: #F9FAFB;
+  --color-text-main: #111111;
+  --color-text-muted: #6B7280;
+}
+
+@layer base {
+  html, body {
+    @apply bg-background text-text-main font-sans antialiased;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    cursor: none !important;
+  }
+  
+  ::selection {
+    @apply bg-primary text-background;
+  }
+}
